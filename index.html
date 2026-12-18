@@ -71,7 +71,7 @@
 <article class="gamecard" data-name="final race 3d" data-category="arcade action"><div class="cover race"><span class="tag">Racing · 3D</span><span class="emoji">🏎️</span></div><div class="cardinfo"><div class="cardhead"><h3>Final Race 3D</h3><span class="arrow">↗</span></div><p>Hit the track, upgrade your ride and unleash your nitro.</p><p class="pc-note">🔒 For PC/Laptop only — this game is unavailable on mobile.</p><button class="play" data-game="https://rudranshsoam.github.io/final-race-pc/" data-title="Final Race 3D">PLAY NOW ↗</button></div></article>
 <article class="gamecard" data-name="chessmate chess" data-category="classic"><div class="cover chess"><span class="tag">Classic · Strategy</span><span class="emoji">♟️</span></div><div class="cardinfo"><div class="cardhead"><h3>Chessmate</h3><span class="arrow">↗</span></div><p>Think ahead, plan your moves and outsmart your opponent.</p><button class="play" data-game="https://rudranshsoam.github.io/chess-mate/" data-title="Chessmate">PLAY NOW ↗</button></div></article>
 <article class="gamecard" data-name="egg clicker golden egg" data-category="arcade action"><div class="cover egg"><span class="tag">Clicker · Upgrade</span><span class="emoji">🥚</span></div><div class="cardinfo"><div class="cardhead"><h3>Egg Clicker</h3><span class="arrow">↗</span></div><p>Crack the golden egg, land critical hits and stack powerful weapon upgrades.</p><button class="play" data-game="https://rudranshsoam.github.io/Egg-clicker/" data-title="Egg Clicker">PLAY NOW ↗</button></div></article>
-<article class="gamecard" data-name="tank battle royale" data-category="action arcade"><div class="cover tank"><span class="tag">Action · Battle Royale</span><span class="emoji">🛡️</span></div><div class="cardinfo"><div class="cardhead"><h3>Tank Battle Royale</h3><span class="arrow">↗</span></div><p>Command your armored tank, blast opponents and survive to be the last one standing.</p><p class="pc-note">🔒 For PC/Laptop only — this game is unavailable on mobile.</p><button class="play" data-game="https://rudranshsoam.github.io/Tank-Royal-MiniHub/" data-title="Tank Battle Royale">PLAY NOW ↗</button></div></article>
+<article class="gamecard" data-name="tank battle royale" data-category="action arcade"><div class="cover tank"><span class="tag">Action · Battle Royale</span><span class="emoji">🛡️</span></div><div class="cardinfo"><div class="cardhead"><h3>Tank Battle Royale</h3><span class="arrow">↗</span></div><p>Command your armored tank, blast opponents and survive to be the last one standing.</p><button class="play" data-game="https://rudranshsoam.github.io/Tank-Royal-MiniHub/" data-title="Tank Battle Royale">PLAY NOW ↗</button></div></article>
 <article class="gamecard" data-name="quizz quiz trivia" data-category="classic"><div class="cover" style="background:linear-gradient(145deg,#fff0b8,#ffc66e)"><span class="tag">Quiz · Brain</span><span class="emoji">🧠</span></div><div class="cardinfo"><div class="cardhead"><h3>Quizz</h3><span class="arrow">↗</span></div><p>Test your knowledge, answer questions and see how high you can score.</p><button class="play" data-game="https://rudranshsoam.github.io/Quizz/" data-title="Quizz">PLAY NOW ↗</button></div></article>
 <article class="gamecard" data-name="sudoku puzzle number brain" data-category="classic"><div class="cover" style="background:linear-gradient(145deg,#d8d0ff,#a9baff)"><span class="tag">Puzzle · Brain</span><span class="emoji">🔢</span></div><div class="cardinfo"><div class="cardhead"><h3>Sudoku</h3><span class="arrow">↗</span></div><p>Fill the 9×9 grid, solve the number puzzle and challenge your brain.</p><button class="play" data-game="https://rudranshsoam.github.io/Mini-Sudoku/" data-title="Sudoku">PLAY NOW ↗</button></div></article>
 </div><div class="empty" id="empty">No games found. Try another search ✨</div></section>
@@ -81,7 +81,7 @@
 const cards=[...document.querySelectorAll('.gamecard')],chips=[...document.querySelectorAll('.chip')],search=document.getElementById('search');
 let filter='all',current='',deviceMode='';
 const deviceGate=document.getElementById('deviceGate'),hubShell=document.getElementById('hubShell');
-const PC_ONLY_URLS=new Set(['https://rudranshsoam.github.io/final-race-pc/','https://rudranshsoam.github.io/Tank-Royal-MiniHub/']);
+const PC_ONLY_URLS=new Set(['https://rudranshsoam.github.io/final-race-pc/']);
 
 const TUTORIAL_STORAGE_KEY='minihub_hide_tutorial';
 const tutorialModal=document.getElementById('tutorialModal');
@@ -125,7 +125,7 @@ tutorialModal.addEventListener('click',e=>{if(e.target===tutorialModal)closeTuto
 
 function updatePcOnlyGames(){
   const locked=deviceMode==='mobile';
-  ['final race 3d','tank battle royale'].forEach(name=>{
+  ['final race 3d'].forEach(name=>{
     const card=document.querySelector(`[data-name="${name}"]`);
     if(!card)return;
     const btn=card.querySelector('[data-game]');
